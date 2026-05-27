@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberGuard | Predict</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="glass-card">
+            <h2>Transaction Analysis</h2>
+            <p>Input raw transaction data for neural evaluation</p>
+
+            <form action="{{ url_for('submit') }}" method="post">
+                <div class="form-grid">
+                    <input type="number" name="step" placeholder="Time Step" required>
+                    <input type="number" step="any" name="amount" placeholder="Transaction Amount" required>
+                    <input type="number" step="any" name="oldbalanceOrg" placeholder="Origin Old Balance" required>
+                    <input type="number" step="any" name="newbalanceOrig" placeholder="Origin New Balance" required>
+                    <input type="number" step="any" name="oldbalanceDest" placeholder="Dest. Old Balance" required>
+                    <input type="number" step="any" name="newbalanceDest" placeholder="Dest. New Balance" required>
+                    
+                    <select name="type" style="grid-column: span 2;" required>
+                        <option value="">Select Transaction Type</option>
+                        <option value="PAYMENT">PAYMENT</option>
+                        <option value="TRANSFER">TRANSFER</option>
+                        <option value="CASH_OUT">CASH_OUT</option>
+                        <option value="DEBIT">DEBIT</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="cyber-btn">Run AI Diagnostic 🔍</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

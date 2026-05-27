@@ -1,0 +1,16 @@
+# Ignore environment files
+.env
+venv/
+__pycache__/
+
+# Ignore model files
+*.pkl
+*.h5
+*.joblib
+
+# Ignore dataset files
+*.csv
+*.xlsx
+
+# Ignore system files
+.DS_Store

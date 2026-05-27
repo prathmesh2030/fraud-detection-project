@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberGuard | Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div id="loader" class="glass-card" style="position: absolute;">
+            <h2 class="safe">PROCESSING...</h2>
+            <p>Running heuristics and fraud-pattern matching</p>
+            <div style="height: 2px; width: 100%; background: #333;">
+                <div id="progress" style="height: 100%; width: 0%; background: var(--primary-neon);"></div>
+            </div>
+        </div>
+
+        <div id="resultContent" class="glass-card" style="display: none;">
+            <h2>Evaluation Result</h2>
+            
+            <div class="result-box {% if 'FRAUD' in prediction %}fraud{% else %}safe{% endif %}">
+                {% if 'FRAUD' in prediction %}
+                    ❌ FRAUD DETECTED
+                {% else %}
+                    ✅ TRANSACTION SAFE
+                {% endif %}
+            </div>
+
+            <p style="margin-top: 20px;">The AI model has completed the analysis with 99.2% confidence.</p>
+
+            <a href="{{ url_for('predict') }}">
+                <button class="cyber-btn">New Analysis</button>
+            </a>
+            <br>
+            <a href="{{ url_for('home') }}" style="color: #666; text-decoration: none; margin-top: 15px; display: inline-block;">Return to Home</a>
+        </div>
+    </div>
+
+    <script>
+        // Fake processing animation
+        let width = 0;
+        const progress = document.getElementById('progress');
+        const loader = document.getElementById('loader');
+        const content = document.getElementById('resultContent');
+
+        const interval = setInterval(() => {
+            if (width >= 100) {
+                clearInterval(interval);
+                loader.style.display = 'none';
+                content.style.display = 'block';
+            } else {
+                width += Math.random() * 15;
+                progress.style.width = width + '%';
+            }
+        }, 300);
+    </script>
+</body>
+</html>

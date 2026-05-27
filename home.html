@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberGuard | Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="glass-card">
+            <h1>Online Fraud Detection</h1>
+            <p>AI-Powered Real-time Cybersecurity Intelligence</p>
+            
+            <div style="margin: 30px 0;">
+                <div class="matrix-text" id="matrixText">INITIALIZING SYSTEM...</div>
+            </div>
+
+            <a href="{{ url_for('predict') }}">
+                <button class="cyber-btn">Enter Dashboard 🚀</button>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Simple matrix-style text flicker
+        const textArr = ["SCANNING NETWORK...", "ANALYZING PATTERNS...", "ENCRYPTING DATA...", "AI ENGINE ACTIVE"];
+        let i = 0;
+        setInterval(() => {
+            document.getElementById('matrixText').innerText = textArr[i];
+            i = (i + 1) % textArr.length;
+        }, 2000);
+    </script>
+</body>
+</html>
